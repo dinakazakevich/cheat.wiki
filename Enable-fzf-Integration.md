@@ -82,6 +82,8 @@ Type `cheat ` (with a space at the end) in the command line, hit TAB to trigger 
 - Select a command from that sheet
 - The command is inserted at your prompt
 
+![fzf autocomplete demostration](assets/cheat-fzf-integration-demo.gif)
+
 
 If you don't want the second step in selection, replace the `_cheat_complete_full_cheatsheets()` in `_cheat` script with: 
 
