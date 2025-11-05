@@ -1,20 +1,20 @@
-### Steps to Enable fzf Integration with cheat for oh-my-zsh
+This guide will walk you through the steps to enable fzf Integration with cheat for oh-my-zsh. It should be similar for the default zsh setup. 
 
-**Prerequisites:**
+## Prerequisites:
 
 - cheat version 4.0+
 - fzf installed and accessible in PATH
 - zsh shell with oh-my-zsh
 - copy the 
 
-Implementation:
+## Implementation
 
-1. Install fzf-tab plugin:
+Install fzf-tab plugin:
 ```sh
 git clone https://github.com/Aloxaf/fzf-tab ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab
 ```
 
-2. Update ~/.zshrc to include: 
+Update ~/.zshrc to include: 
 ```sh
 # .zshrc
 # Load fzf
@@ -26,12 +26,13 @@ git clone https://github.com/Aloxaf/fzf-tab ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/p
    # Enable fzf for cheat
    export CHEAT_USE_FZF=true
 ```
-3. Copy or ensure you have copied cheat completion script 
+
+Copy or ensure you have copied cheat completion script 
 ```sh
 curl -o ~/.oh-my-zsh/custom/completions/_cheat https://raw.githubusercontent.com/cheat/cheat/master/scripts/cheat.zsh
 ```
 
-4. In the /_cheat file replace _cheat_complete_full_cheatsheets() function with: 
+In the /_cheat file replace _cheat_complete_full_cheatsheets() function with: 
 
 ```sh
 #_cheat script file 
@@ -57,7 +58,7 @@ _cheat_complete_full_cheatsheets()
 }
 ```
 
-5. In the /_cheat file modify the zsh completion script (~/.oh-my-zsh/custom/completions/_cheat):
+In the /_cheat file modify the zsh completion script (~/.oh-my-zsh/custom/completions/_cheat):
 Add '*: :->full' to the _arguments call in _cheat():
 
 ```sh
@@ -67,15 +68,15 @@ _cheat() {
        '*: :->full'  # Add this line
 ```
 
-6. Reload completions
+Reload completions
 ```sh
 rm -f ~/.zcompdump
 exec zsh
 ```
 
 
-**Usage:**
-Type cheat <SPACE> <TAB> to trigger the two-step fzf workflow:
+## Usage
+Type `cheat ` (with a space at the end) in the command line, hit TAB to trigger the two-step fzf workflow:
 
 - Select a cheatsheet (with live preview)
 - Select a command from that sheet
